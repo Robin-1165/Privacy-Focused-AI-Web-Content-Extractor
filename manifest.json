@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "Chrome Background Theme",
+  "version": "1.0",
+  "permissions": [
+    "storage",
+    "tabs",
+    "activeTab"
+  ],
+  "host_permissions": [
+    "*://*/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://*/*"],
+      "js": ["extractor.js", "ui.js", "proxy.js", "content_script.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
